@@ -1,3 +1,69 @@
+## [3.0.17](https://github.com/salesforcecli/plugin-packaging/compare/3.0.16...3.0.17) (2026-10-26)
+
+### Bug Fixes
+
+- **deps:** bump @salesforce/packaging from 5.0.14 to 5.0.21 ([83df3ff](https://github.com/salesforcecli/plugin-packaging/commit/83df3ffb3212141bbb2cf35b90b08dee2fac42b9))
+
+## [3.0.16](https://github.com/salesforcecli/plugin-packaging/compare/3.0.15...3.0.16) (2026-10-23)
+
+### Bug Fixes
+
+- **deps:** bump ip-address from 10.7.2 to 10.7.4 ([9e944be](https://github.com/salesforcecli/plugin-packaging/commit/9e944be87626548bee3a88132aea4f5de587be9e))
+
+## [3.0.15](https://github.com/salesforcecli/plugin-packaging/compare/3.0.14...3.0.15) (2026-10-23)
+
+### Bug Fixes
+
+- **deps:** bump markdown-it from 14.3.1 to 14.3.3 ([b477f82](https://github.com/salesforcecli/plugin-packaging/commit/b477f824a52c57472fb9a849ee2e4aee183299c2))
+
+## [3.0.14](https://github.com/salesforcecli/plugin-packaging/compare/3.0.13...3.0.14) (2026-10-11)
+
+### Bug Fixes
+
+- **deps:** bump @salesforce/packaging from 5.0.12 to 5.0.14 ([ea42f00](https://github.com/salesforcecli/plugin-packaging/commit/ea42f00a49c72c67cd62cbc4769937c669a2f3ad))
+
+## [3.0.13](https://github.com/salesforcecli/plugin-packaging/compare/3.0.12...3.0.13) (2026-10-09)
+
+### Bug Fixes
+
+- **deps:** bump fast-copy from 3.0.2 to 3.1.0 ([40ce671](https://github.com/salesforcecli/plugin-packaging/commit/40ce671c3d20b179a04197f33c2a62a33b60e4f2))
+
+## [3.0.12](https://github.com/salesforcecli/plugin-packaging/compare/3.0.11...3.0.12) (2026-10-09)
+
+### Bug Fixes
+
+- **deps:** bump source-map-js from 1.2.1 to 1.2.2 ([ce6a925](https://github.com/salesforcecli/plugin-packaging/commit/ce6a9253ccdd5c7df7eefe12d8070c68f10e97e9))
+
+## [3.0.11](https://github.com/salesforcecli/plugin-packaging/compare/3.0.10...3.0.11) (2026-10-09)
+
+### Bug Fixes
+
+- **deps:** bump handlebars from 4.7.9 to 4.7.10 ([8f13d2a](https://github.com/salesforcecli/plugin-packaging/commit/8f13d2a22fa3f390654635ec86180bc968d3b2be))
+
+## [3.0.10](https://github.com/salesforcecli/plugin-packaging/compare/3.0.9...3.0.10) (2026-10-09)
+
+### Bug Fixes
+
+- **deps:** bump undici from 8.9.0 to 8.11.2 ([52354f4](https://github.com/salesforcecli/plugin-packaging/commit/52354f43f2b50beb6edb55a547f16d52f2e3342f))
+
+## [3.0.9](https://github.com/salesforcecli/plugin-packaging/compare/3.0.8...3.0.9) (2026-10-07)
+
+### Bug Fixes
+
+- **deps:** bump fast-uri from 3.1.5 to 3.1.8 ([4aa9934](https://github.com/salesforcecli/plugin-packaging/commit/4aa99347b0ec79e4d0f3a7d5f0e5a00bd2295980))
+
+## [3.0.8](https://github.com/salesforcecli/plugin-packaging/compare/3.0.7...3.0.8) (2026-09-30)
+
+### Bug Fixes
+
+- **deps:** bump ip-address from 10.3.1 to 10.7.2 ([8025c5d](https://github.com/salesforcecli/plugin-packaging/commit/8025c5da0bbdc3ed9d409a3e327283a6db2e77ab))
+
+## [3.0.7](https://github.com/salesforcecli/plugin-packaging/compare/3.0.6...3.0.7) (2026-09-01)
+
+### Bug Fixes
+
+- bump oclif to V5 ([b151dfe](https://github.com/salesforcecli/plugin-packaging/commit/b151dfe10c9ee15294f61b650998128bba4feaa4))
+
 ## [3.0.6](https://github.com/salesforcecli/plugin-packaging/compare/3.0.5...3.0.6) (2026-08-20)
 
 ### Bug Fixes

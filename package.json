@@ -1,36 +1,36 @@
 {
   "name": "@salesforce/plugin-packaging",
   "description": "SF plugin that support Salesforce Packaging Platform",
-  "version": "3.0.6",
+  "version": "3.0.17",
   "author": "Salesforce",
   "bugs": "https://github.com/forcedotcom/cli/issues",
   "enableO11y": true,
   "o11yUploadEndpoint": "https://794testsite.my.site.com/byolwr/webruntime/log/metrics",
   "dependencies": {
-    "@oclif/core": "^4",
-    "@salesforce/core": "^9.1.0",
+    "@oclif/core": "^5.0.0",
+    "@salesforce/core": "^9.1.9",
     "@salesforce/kit": "^4.0.0",
     "@salesforce/packaging": "5.0.9-spi.7",
-    "@salesforce/sf-plugins-core": "^13.0.0",
-    "@salesforce/ts-types": "^3.0.1",
+    "@salesforce/sf-plugins-core": "^13.0.4",
+    "@salesforce/ts-types": "^3.2.0",
     "chalk": "^5.6.2"
   },
   "devDependencies": {
-    "@oclif/plugin-command-snapshot": "^5.3.34",
-    "@salesforce/cli-plugins-testkit": "^5.3.62",
-    "@salesforce/dev-scripts": "^13.0.2",
-    "@salesforce/plugin-command-reference": "^3.1.122",
+    "@oclif/plugin-command-snapshot": "^6.0.0",
+    "@salesforce/cli-plugins-testkit": "^5.3.68",
+    "@salesforce/dev-scripts": "^15.0.1",
+    "@salesforce/plugin-command-reference": "^3.1.134",
     "@types/chai": "^4.3.17",
     "@types/mocha": "^10.0.10",
     "@types/node": "^18",
     "@types/sinon": "^10.0.20",
-    "eslint": "^10.4.0",
-    "eslint-config-salesforce-typescript": "^6.0.0",
-    "eslint-plugin-sf-plugin": "^3.0.0",
+    "eslint": "^10.14.0",
+    "eslint-config-salesforce-typescript": "^7.0.0",
+    "eslint-plugin-sf-plugin": "^3.0.1",
     "minimatch": "^10.2.5",
-    "oclif": "^4.23.27",
+    "oclif": "^5.0.0",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
+    "typescript": "^6.0.0"
   },
   "config": {},
   "engines": {
@@ -267,5 +267,9 @@
     }
   },
   "exports": "./lib/index.js",
-  "type": "module"
+  "type": "module",
+  "resolutions": {
+    "@salesforce/core": "^9.1.9",
+    "@salesforce/ts-types": "^3.2.0"
+  }
 }
