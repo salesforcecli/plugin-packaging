@@ -23,12 +23,12 @@ import {
 } from '@salesforce/sf-plugins-core';
 import { Messages, Org } from '@salesforce/core';
 import { PackagingSObjects, SubscriberPackageVersion } from '@salesforce/packaging';
+import { parseInstallStatus } from '../../../utils/installStatus.js';
 
 export type PackageInstallRequest = PackagingSObjects.PackageInstallRequest;
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
 const messages = Messages.loadMessages('@salesforce/plugin-packaging', 'package_install_report');
-const installMsgs = Messages.loadMessages('@salesforce/plugin-packaging', 'package_install');
 
 export class Report extends SfCommand<PackageInstallRequest> {
   public static readonly summary = messages.getMessage('summary');
@@ -52,31 +52,11 @@ export class Report extends SfCommand<PackageInstallRequest> {
     }),
   };
 
-  public static parseStatus(binName: string, request: PackageInstallRequest, username: string, alias?: string): string {
-    const pkgIdOrAlias = alias ?? request.SubscriberPackageVersionKey;
-    const { Status } = request;
-    if (Status === 'SUCCESS') {
-      return installMsgs.getMessage('package-install-success', [pkgIdOrAlias]);
-    } else if (['IN_PROGRESS', 'UNKNOWN'].includes(Status)) {
-      return installMsgs.getMessage('packageInstallInProgress', [binName, request.Id, username]);
-    } else {
-      let errorMessage = '<empty>';
-      const errors = request?.Errors?.errors;
-      if (errors?.length) {
-        errorMessage = 'Installation errors: ';
-        for (let i = 0; i < errors.length; i++) {
-          errorMessage += `\n${i + 1}) ${errors[i].message}`;
-        }
-      }
-      throw installMsgs.createError('packageInstallError', [errorMessage]);
-    }
-  }
-
   public async run(): Promise<PackageInstallRequest> {
     const { flags } = await this.parse(Report);
     const connection = flags['target-org'].getConnection(flags['api-version']);
     const pkgInstallRequest = await SubscriberPackageVersion.getInstallRequest(flags['request-id'], connection);
-    this.log(Report.parseStatus(this.config.bin, pkgInstallRequest, flags['target-org'].getUsername() as string));
+    this.log(parseInstallStatus(this.config.bin, pkgInstallRequest, flags['target-org'].getUsername() as string));
 
     return pkgInstallRequest;
   }
