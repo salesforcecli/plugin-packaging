@@ -4,7 +4,7 @@ List the requests to establish trust links between authoring orgs and a Verified
 
 # description
 
-Run this command against a Verified PBO to list inbound trust link requests from authoring orgs (1GP namespace orgs or 2GP Dev Hubs). To distribute packages on AgentExchange, authoring orgs are required to have a trust link with a Verified PBO.
+Run this command against a Verified PBO to list inbound trust link requests from authoring orgs (1GP packaging orgs or 2GP Dev Hubs). To distribute packages on AgentExchange, authoring orgs are required to have a trust link with a Verified PBO.
 
 Results include the request ID, requesting user, authoring org ID, status, and request date. Use --status to filter.
 
