@@ -4,7 +4,7 @@ Authorize subscriber orgs to install packages with the Limited distribution type
 
 # description
 
-Add subscriber org IDs to the authorization list that allows those orgs to install packages with the Limited distribution type. By default, this command authorizes subscriber orgs to install all of your org’s Limited-distribution packages. To authorize subscriber orgs to install a specific package, optionally use the --package flag.
+Add subscriber org IDs to the authorization list that allows those orgs to install packages with the Limited distribution type. By default, this command authorizes subscriber orgs to install all of your org’s Limited-distribution packages. To authorize subscriber orgs to install a specific package, optionally use the --package flag. A package with the Limited distribution type can be installed in up to 25 authorized subscriber orgs.
 
 # examples
 

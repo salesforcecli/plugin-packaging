@@ -18,6 +18,10 @@ Run "<%= config.bin %> package list" to list all packages in the Dev Hub org.
 
   <%= config.bin %> <%= command.id %> --package 0Ho... --description "New Package Description" --target-dev-hub devhub@example.com
 
+- Update the distribution type of the package to Limited:
+
+  <%= config.bin %> <%= command.id %> --package "Your Package Alias" --distribution-type Limited
+
 # flags.package.summary
 
 ID (starts with 0Ho) or alias of the package to update.
@@ -56,4 +60,4 @@ New distribution type of the package.
 
 # flags.distribution-type.description
 
-Controls how the package is distributed. Valid values from the CLI are PublicSecure and Limited. Use the PublicSecure distribution type to distribute on AgentExchange. Use the Limited distribution type to distribute to subscriber orgs that you authorize. Available in API version 68.0 and later.
+Controls how the package is distributed. Valid values from the CLI are PublicSecure and Limited. Use the PublicSecure distribution type to distribute on AgentExchange. Use the Limited distribution type to distribute to subscriber orgs that you authorize. Limited-distribution packages can be installed in up to 25 subscriber orgs that you authorize. Don't use Limited to mass-distribute packages. Available in API version 68.0 and later.

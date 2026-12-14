@@ -6,9 +6,9 @@ List the requests to establish trust links between authoring orgs and a Verified
 
 Run this command against a Verified PBO to list inbound trust link requests from authoring orgs (1GP namespace orgs or 2GP Dev Hubs). To distribute packages on AgentExchange, authoring orgs are required to have a trust link with a Verified PBO.
 
-Results include the request ID, requesting user, authoring org ID, status, and request date. Use --status to filter. Status "approved" maps to an Approved trust link.
+Results include the request ID, requesting user, authoring org ID, status, and request date. Use --status to filter.
 
-The authoring org’s name and its packages are not returned by the Tooling API for this entity. You must use the request ID with the approve, deny, or revoke status.
+The authoring org’s name and its packages aren’t returned. To approve, deny, or revoke a request, use either the request ID or the authoring org ID.
 
 # examples
 
@@ -30,4 +30,4 @@ Filter results by request status: pending, approved, declined, or revoked.
 
 # flags.status.description
 
-"approved" selects Approved records. Pending, declined, or revoked requests are included only when this flag is omitted.
+If you omit this flag, requests with all statuses are returned.

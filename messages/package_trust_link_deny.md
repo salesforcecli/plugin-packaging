@@ -4,8 +4,6 @@ Deny a request to establish a trust link between an authoring org and a Verified
 
 # description
 
-When a Verified PBO approves a trust link request from an authoring org, the authoring org can distribute packages on AgentExchange.
-
 To deny a trust link request, run this command against a Verified PBO. Identify the request with either --request or --authoring-org.
 
 A denied request stays on the org as Declined. The authoring org can unlink and request again.
