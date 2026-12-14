@@ -1,14 +1,14 @@
 # summary
 
-List the requests to establish trust links between authoring orgs and a Verified Partner Business Org (PBO).
+List the requests to establish trust links between package-authoring orgs and a Verified Partner Business Org (PBO).
 
 # description
 
-Run this command against a Verified PBO to list inbound trust link requests from authoring orgs (1GP packaging orgs or 2GP Dev Hubs). To distribute packages on AgentExchange, authoring orgs are required to have a trust link with a Verified PBO.
+Run this command against a Verified PBO to list inbound trust link requests from package-authoring orgs (1GP packaging orgs or 2GP Dev Hubs). To distribute packages on AgentExchange, package-authoring orgs are required to have a trust link with a Verified PBO.
 
-Results include the request ID, requesting user, authoring org ID, status, and request date. Use --status to filter.
+Results include the request ID, requesting user, package-authoring org ID, status, and request date. Use --status to filter.
 
-The authoring org’s name and its packages aren’t returned. To approve, deny, or revoke a request, use either the request ID or the authoring org ID.
+The package-authoring org’s name and its packages aren’t returned. To approve, deny, or revoke a request, use either the request ID or the package-authoring org ID.
 
 # examples
 

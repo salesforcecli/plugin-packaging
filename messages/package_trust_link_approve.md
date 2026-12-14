@@ -1,10 +1,10 @@
 # summary
 
-Approve a request to establish a trust link between an authoring org and a Verified Partner Business Org (PBO).
+Approve a request to establish a trust link between a package-authoring org and a Verified Partner Business Org (PBO).
 
 # description
 
-When a Verified PBO approves a trust link request from an authoring org, the authoring org can distribute packages on AgentExchange.
+When a Verified PBO approves a trust link request from a package-authoring org, the package-authoring org can distribute packages on AgentExchange.
 
 To approve a trust link request, run this command against a Verified PBO. Identify the request with either --request or --authoring-org.
 
@@ -14,7 +14,7 @@ To approve a trust link request, run this command against a Verified PBO. Identi
 
   <%= config.bin %> <%= command.id %> --request 2vtxx0000000001AAA --target-org myPbo
 
-- Approve a trust link request by its authoring org ID:
+- Approve a trust link request by its package-authoring org ID:
 
   <%= config.bin %> <%= command.id %> --authoring-org 00Dxx0000009zZZEAY --target-org myPbo
 
@@ -24,8 +24,8 @@ ID of the pending trust link request to approve.
 
 # flags.authoring-org.summary
 
-Authoring org ID of the pending trust link request to approve.
+Package-authoring org ID of the pending trust link request to approve.
 
 # output
 
-Approved trust link request %s from the authoring org %s.
+Approved trust link request %s from the package-authoring org %s.

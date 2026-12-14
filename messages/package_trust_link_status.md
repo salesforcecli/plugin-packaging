@@ -1,16 +1,16 @@
 # summary
 
-Display an authoring org's trust link status with a Verified Partner Business Org (PBO).
+Display a package-authoring org's trust link status with a Verified Partner Business Org (PBO).
 
 # description
 
-Reports the current state of the trust link on your connected authoring org: Pending, Approved, Declined, Revoked, Failed, or Not Linked when there’s no link request. The output includes the status and relevant timestamps. To distribute the authoring org’s packages on AgentExchange, an approved trust link with a Verified PBO is required.
+Reports the current state of the trust link on your connected package-authoring org: Pending, Approved, Declined, Revoked, Failed, or Not Linked when there’s no link request. The output includes the status and relevant timestamps. To distribute the package-authoring org’s packages on AgentExchange, an approved trust link with a Verified PBO is required.
 
-Run this command against your connected authoring org, which is either a 1GP packaging org or 2GP Dev Hub. An authoring org holds at most one trust link at a time, so this reports that single link, if any. This command is read-only and makes no changes; it doesn't change any package's distribution type.
+Run this command against your connected package-authoring org, which is either a 1GP packaging org or 2GP Dev Hub. A package-authoring org holds at most one trust link at a time, so this reports that single link, if any. This command is read-only and makes no changes; it doesn't change any package's distribution type.
 
 # examples
 
-- Show your authoring org’s trust link status:
+- Show your package-authoring org’s trust link status:
 
   <%= config.bin %> <%= command.id %> --target-org myAuthoringOrg
 
