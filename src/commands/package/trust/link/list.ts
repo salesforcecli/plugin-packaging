@@ -62,7 +62,7 @@ export class PackageTrustLinkListCommand extends SfCommand<PackageTrustLinkListC
         data: results.map((r) => ({
           Id: r.Id,
           'Requested By': r.RequestedBy ?? '',
-          'Package-Authoring Org': r.AuthoringOrg,
+          'Authoring Org': r.AuthoringOrg,
           Status: r.Status,
           'Request Date': r.CreatedDate,
         })),
