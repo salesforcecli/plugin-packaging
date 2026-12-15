@@ -1,3 +1,46 @@
+# [3.1.0](https://github.com/salesforcecli/plugin-packaging/compare/3.0.17...3.1.0) (2026-12-15)
+
+### Bug Fixes
+
+- align trust link list JSON schema ([ddaab8d](https://github.com/salesforcecli/plugin-packaging/commit/ddaab8d8945b80def838453be43f51e0f165d766))
+- bump oclif to V5 ([48d6bd1](https://github.com/salesforcecli/plugin-packaging/commit/48d6bd152da67c2e53d8fa966215f9d7a82bcd02))
+- decouple link list from unreleased packaging version ([c1bc3b5](https://github.com/salesforcecli/plugin-packaging/commit/c1bc3b5ccb2dcb9ec5ea6be44f48caedcf4d7c13))
+- **deps:** bump @salesforce/packaging from 5.0.12 to 5.0.14 ([dac6d37](https://github.com/salesforcecli/plugin-packaging/commit/dac6d37b91b8eb004d4f95c9f994fa4afae94afe))
+- **deps:** bump @salesforce/packaging from 5.0.14 to 5.0.21 ([8ce69fa](https://github.com/salesforcecli/plugin-packaging/commit/8ce69fa423066925e9b7f355a2a2869e3612796b))
+- **deps:** bump fast-copy from 3.0.2 to 3.1.0 ([2da3428](https://github.com/salesforcecli/plugin-packaging/commit/2da34286fd4cd8a9f022f7d0d9ee2c5405715109))
+- **deps:** bump fast-uri from 3.1.5 to 3.1.8 ([88bc542](https://github.com/salesforcecli/plugin-packaging/commit/88bc542cecde969c930c626a0d37a0d71687d143))
+- **deps:** bump handlebars from 4.7.9 to 4.7.10 ([fadf2cc](https://github.com/salesforcecli/plugin-packaging/commit/fadf2cc887e9ff017ac88fa8b4d9fdaf475d74d3))
+- **deps:** bump ip-address from 10.3.1 to 10.7.2 ([a575215](https://github.com/salesforcecli/plugin-packaging/commit/a5752158f0118af720495c48ef4d59739a6f9c58))
+- **deps:** bump ip-address from 10.7.2 to 10.7.4 ([2a17cd0](https://github.com/salesforcecli/plugin-packaging/commit/2a17cd0718922133ef35586501e3f59b4e4131ac))
+- **deps:** bump markdown-it from 14.3.1 to 14.3.3 ([93c5ec0](https://github.com/salesforcecli/plugin-packaging/commit/93c5ec0932118acaf646c8a4212eb977702f85a1))
+- **deps:** bump source-map-js from 1.2.1 to 1.2.2 ([3cdacb3](https://github.com/salesforcecli/plugin-packaging/commit/3cdacb35ac199776cdc21cf79b53792c20a2377b))
+- **deps:** bump undici from 8.9.0 to 8.11.2 ([3bf4b6b](https://github.com/salesforcecli/plugin-packaging/commit/3bf4b6b886e350ffe729ed62023967d7e2a37f50))
+- expose package trust topics ([f4abb19](https://github.com/salesforcecli/plugin-packaging/commit/f4abb193c213b05eab4ff54ab85450b8e70726e9))
+- resolve @salesforce/packaging 5.0.9-spi.5 from npmjs ([757faab](https://github.com/salesforcecli/plugin-packaging/commit/757faab28e6c0df966898ab2dc1df605458381d4))
+- resolve @salesforce/packaging 5.0.9-spi.5 from npmjs ([591d0d3](https://github.com/salesforcecli/plugin-packaging/commit/591d0d3cf31075b144b4079a37b53cb93660e7aa))
+- restore Apache header wording in link list tests ([326eac4](https://github.com/salesforcecli/plugin-packaging/commit/326eac4ea8d3c2c962dffd325c635b8167823cb3))
+- share install status parsing to avoid oclif manifest failure on Node 26 ([8966659](https://github.com/salesforcecli/plugin-packaging/commit/8966659b56d0e665885def80005ebf4ac76597de))
+- use SPI library with trust link list support ([04ba997](https://github.com/salesforcecli/plugin-packaging/commit/04ba99745ee1064cace640ad603141d434bef617))
+
+### Features
+
+- add package trust link approve command ([b21551b](https://github.com/salesforcecli/plugin-packaging/commit/b21551bcc1b1d43a8ea031a5a0fe919aa0f10801))
+- add package trust link deny command ([ae7f3d9](https://github.com/salesforcecli/plugin-packaging/commit/ae7f3d935a4240cb3fbfad7c1f73a5b8d981386e))
+- add package trust link request command (W-23970567) ([#1270](https://github.com/salesforcecli/plugin-packaging/issues/1270)) ([3eedce9](https://github.com/salesforcecli/plugin-packaging/commit/3eedce99b028e9d3ead323495a6e39da2c94218f))
+- add package trust link revoke command ([cb2b8ce](https://github.com/salesforcecli/plugin-packaging/commit/cb2b8ce5b0d167bb4de90070b0f008ba5d591ed2))
+- add sf package link list for Public Secure PBO requests ([2e65ee7](https://github.com/salesforcecli/plugin-packaging/commit/2e65ee78530b656ed7394b68841724c61fdd31e3))
+- add sf package trust link status command (W-23970571) ([#1274](https://github.com/salesforcecli/plugin-packaging/issues/1274)) ([5bbffc1](https://github.com/salesforcecli/plugin-packaging/commit/5bbffc1af853d0cc83cb96d232dca164fa6376a2))
+- add sf package trust link unlink command (W-23970577) ([#1273](https://github.com/salesforcecli/plugin-packaging/issues/1273)) ([032c9ed](https://github.com/salesforcecli/plugin-packaging/commit/032c9ed43f8f5ec0a7102b25e1d373a68812bf82))
+- adds authorization add command @W-22373621@ ([e0719b1](https://github.com/salesforcecli/plugin-packaging/commit/e0719b19016c4f5c2c579192e3ad384e67c31d9a))
+- adds authorization remove command @W-23970421@ ([2a14ca2](https://github.com/salesforcecli/plugin-packaging/commit/2a14ca23132cf583bf1d4638ffa63ee6e0e6db5d))
+- adds support for authorization list cmd @W-23970417@ ([ef0ee42](https://github.com/salesforcecli/plugin-packaging/commit/ef0ee42dc5654330504446676b3892f90fc29936))
+- call PackageTrustLink.list from the packaging library ([ea5c6d7](https://github.com/salesforcecli/plugin-packaging/commit/ea5c6d7499fb9987037b3702cf867c72397e4167))
+- rename list command to sf package trust link list ([d8aae90](https://github.com/salesforcecli/plugin-packaging/commit/d8aae90d2a20891d105ef62670a93baf387585e7))
+
+### Reverts
+
+- keep trust link list column header unchanged ([5b68fac](https://github.com/salesforcecli/plugin-packaging/commit/5b68facbf45e40d685e66fe35fc1f663b41fea04))
+
 ## [3.0.17](https://github.com/salesforcecli/plugin-packaging/compare/3.0.16...3.0.17) (2026-10-26)
 
 ### Bug Fixes
