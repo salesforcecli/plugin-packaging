@@ -30,7 +30,7 @@ import {
   PackagingSObjects,
   SubscriberPackageVersion,
 } from '@salesforce/packaging';
-import { Report } from './install/report.js';
+import { parseInstallStatus } from '../../utils/installStatus.js';
 
 export type PackageInstallRequest = PackagingSObjects.PackageInstallRequest;
 
@@ -246,7 +246,7 @@ export class Install extends SfCommand<PackageInstallRequest> {
     } finally {
       if (pkgInstallRequest) {
         this.log(
-          Report.parseStatus(
+          parseInstallStatus(
             this.config.bin,
             pkgInstallRequest,
             flags['target-org'].getUsername() as string,
