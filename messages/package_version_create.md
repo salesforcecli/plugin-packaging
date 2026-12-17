@@ -53,6 +53,8 @@ Path to a definition file similar to scratch org definition file that contains t
 
 For a patch version, the features specified in this file are ignored, and instead the features specified for the ancestor version are used.
 
+The Salesforce CLI tells the server whether a definition file was used so that it can decide if a faster package version build applies. Older Salesforce CLI versions don't send this information, so update to the latest version to be eligible for faster builds.
+
 # flags.branch.summary
 
 Name of the branch in your source control system that the package version is based on.
