@@ -72,4 +72,4 @@ Distribution type of the package.
 
 # flags.distribution-type.description
 
-Controls how the package is distributed. Valid values from the CLI are PublicSecure and Limited. Use the PublicSecure distribution type to distribute on AgentExchange. Use the Limited distribution type to distribute to subscriber orgs that you authorize. Limited-distribution packages can be installed in up to 25 subscriber orgs that you authorize. Don't use Limited to mass-distribute packages. If you don't specify a distribution type, the server defaults it based on the package type. Available in API version 68.0 and later.
+Controls how the package is distributed. Valid values are PublicSecure and Limited. Use the PublicSecure distribution type to distribute the package widely, such as on AgentExchange. Use the Limited distribution type to distribute to subscriber orgs that you authorize. Limited-distribution packages can be installed in up to 25 subscriber orgs that you authorize. Don't use Limited to mass-distribute packages. If you don't specify a distribution type, the server defaults it based on the package type. Available in API version 69.0 and later.

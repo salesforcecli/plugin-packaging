@@ -4,7 +4,7 @@ Approve a request to establish a trust link between a package-authoring org and 
 
 # description
 
-When a Verified PBO approves a trust link request from a package-authoring org, the package-authoring org can distribute packages on AgentExchange.
+When a Verified PBO approves a trust link request from a package-authoring org, the package-authoring org can distribute packages widely, such as on AgentExchange.
 
 To approve a trust link request, run this command against a Verified PBO. Identify the request with either --request or --authoring-org.
 
