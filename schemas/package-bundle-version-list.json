@@ -39,6 +39,10 @@
         "IsReleased": {
           "type": "boolean"
         },
+        "ExternalId": {
+          "type": "string",
+          "description": "Present only when the server returned one (API 67.0 and later)."
+        },
         "CreatedDate": {
           "type": "string"
         },

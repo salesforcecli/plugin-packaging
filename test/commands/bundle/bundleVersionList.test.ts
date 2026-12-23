@@ -16,7 +16,7 @@
 import { Config } from '@oclif/core';
 import { TestContext, MockTestOrgData } from '@salesforce/core/testSetup';
 import { expect } from 'chai';
-import { PackageBundleVersion } from '@salesforce/packaging';
+import { BundleSObjects, PackageBundleVersion } from '@salesforce/packaging';
 import { stubSfCommandUx } from '@salesforce/sf-plugins-core';
 import sinon from 'sinon';
 import { PackageBundleVersionListCommand } from '../../../src/commands/package/bundle/version/list.js';
@@ -70,7 +70,6 @@ describe('package:bundle:version:list - tests', () => {
 
     await cmd.run();
 
-     
     expect(sfCommandStubs.table.calledOnce).to.be.true;
   });
 
@@ -109,5 +108,54 @@ describe('package:bundle:version:list - tests', () => {
     } catch (error) {
       expect((error as Error).message).to.include('No default dev hub found');
     }
+  });
+
+  describe('external ID', () => {
+    const EXTERNAL_ID = '1b4e28ba-2fa1-11d2-883f-0016d3cca427';
+    const bundleVersion = (extra: Partial<BundleSObjects.BundleVersion>): BundleSObjects.BundleVersion => ({
+      Id: '1Q80x0000000000001',
+      IsReleased: true,
+      PackageBundle: {
+        Id: '1Q70x0000000000001',
+        BundleName: 'Test Bundle',
+        Description: undefined,
+        IsDeleted: false,
+        CreatedDate: '2027-01-15T00:00:00.000+0000',
+        CreatedById: '0050x0000000000001',
+        LastModifiedDate: '2027-01-15T00:00:00.000+0000',
+        LastModifiedById: '0050x0000000000001',
+        SystemModstamp: '2027-01-15T00:00:00.000+0000',
+      },
+      VersionName: '1.0',
+      MajorVersion: '1',
+      MinorVersion: '0',
+      CreatedDate: '2027-01-15T00:00:00.000+0000',
+      CreatedById: '0050x0000000000001',
+      LastModifiedDate: '2027-01-15T00:00:00.000+0000',
+      LastModifiedById: '0050x0000000000001',
+      Ancestor: null,
+      ...extra,
+    });
+
+    const firstRow = async (version: BundleSObjects.BundleVersion): Promise<Record<string, unknown>> => {
+      listStub.resolves([version]);
+      await new PackageBundleVersionListCommand(['-v', testOrg.username], config).run();
+      const { data } = sfCommandStubs.table.firstCall.args[0] as { data: Array<Record<string, unknown>> };
+      return data[0];
+    };
+
+    it('shows the external ID after the bundle version ID', async () => {
+      const row = await firstRow(bundleVersion({ ExternalId: EXTERNAL_ID }));
+
+      expect(row['Bundle Version External Id']).to.equal(EXTERNAL_ID);
+      const keys = Object.keys(row);
+      expect(keys.indexOf('Bundle Version External Id')).to.equal(keys.indexOf('Bundle Version Id') + 1);
+    });
+
+    it('shows N/A when there is no external ID', async () => {
+      const row = await firstRow(bundleVersion({}));
+
+      expect(row['Bundle Version External Id']).to.equal('N/A');
+    });
   });
 });

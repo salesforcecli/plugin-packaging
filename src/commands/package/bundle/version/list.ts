@@ -54,6 +54,7 @@ export class PackageBundleVersionListCommand extends SfCommand<PackageBundleVers
         'Bundle Id': r.PackageBundle.Id,
         'Bundle Version Number': String(r.MajorVersion) + '.' + String(r.MinorVersion),
         'Bundle Version Id': r.Id,
+        'Bundle Version External Id': r.ExternalId ?? 'N/A',
         'Bundle Version Name': r.VersionName,
         'Bundle Version Description': r.PackageBundle.Description,
         ...(flags.verbose
