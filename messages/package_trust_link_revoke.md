@@ -4,7 +4,7 @@ Revoke a previously approved trust link between a package-authoring org and a Ve
 
 # description
 
-Run this command against a Verified PBO to revoke a previously approved trust link from a package-authoring org. Identify the link with either --request or --authoring-org. Revoking a trust link prevents the package-authoring org from continuing to distribute packages on AgentExchange.
+Run this command against a Verified PBO to revoke a previously approved trust link from a package-authoring org. Identify the link with either --request or --authoring-org. Revoking a trust link prevents the package-authoring org from continuing to distribute packages widely, such as on AgentExchange.
 
 Only Approved links can be revoked. Pending requests must be denied instead.
 
