@@ -78,6 +78,10 @@ export class PackageBundleInstallReportCommand extends SfCommand<ReportCommandRe
         value: record.PackageBundleVersionId || 'N/A',
       },
       {
+        name: messages.getMessage('external-id'),
+        value: record.ExternalId ?? 'N/A',
+      },
+      {
         name: messages.getMessage('development-organization'),
         value: record.DevelopmentOrganization || 'N/A',
       },

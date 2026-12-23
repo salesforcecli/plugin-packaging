@@ -21,6 +21,8 @@ import { stubSfCommandUx } from '@salesforce/sf-plugins-core';
 import sinon from 'sinon';
 import { PackageBundleInstallReportCommand } from '../../../src/commands/package/bundle/install/report.js';
 
+const EXTERNAL_ID = '1b4e28ba-2fa1-11d2-883f-0016d3cca427';
+
 describe('package:bundle:install:report - tests', () => {
   const $$ = new TestContext();
   const testOrg = new MockTestOrgData();
@@ -64,7 +66,7 @@ describe('package:bundle:install:report - tests', () => {
 
     expect(getInstallStatusStub.calledOnce).to.be.true;
     expect(getInstallStatusStub.firstCall.args[0]).to.equal(requestId);
-     
+
     expect(sfCommandStubs.table.calledOnce).to.be.true;
   });
 
@@ -89,7 +91,7 @@ describe('package:bundle:install:report - tests', () => {
 
     expect(getInstallStatusStub.calledOnce).to.be.true;
     expect(getInstallStatusStub.firstCall.args[0]).to.equal(requestId);
-     
+
     expect(sfCommandStubs.table.calledOnce).to.be.true;
   });
 
@@ -134,5 +136,51 @@ describe('package:bundle:install:report - tests', () => {
     } catch (error) {
       expect((error as Error).message).to.include(errorMessage);
     }
+  });
+
+  describe('External ID row', () => {
+    const requestId = '1Z50x0000000000001';
+
+    const reportRows = async (
+      result: BundleSObjects.PkgBundleVersionInstallReqResult
+    ): Promise<Array<Record<string, unknown>>> => {
+      getInstallStatusStub.resolves(result);
+      const cmd = new PackageBundleInstallReportCommand(['-i', requestId, '--target-org', testOrg.username], config);
+      await cmd.run();
+      return sfCommandStubs.table.firstCall.args[0].data;
+    };
+
+    it('shows the external ID', async () => {
+      const rows = await reportRows({
+        Id: requestId,
+        InstallStatus: BundleSObjects.PkgBundleVersionInstallReqStatus.success,
+        PackageBundleVersionId: '1Q80x0000000000001',
+        DevelopmentOrganization: '',
+        ExternalId: EXTERNAL_ID,
+        ValidationError: '',
+        CreatedDate: '2027-01-15T00:00:00.000+0000',
+        CreatedById: '0050x0000000000001',
+        Error: [],
+      });
+
+      expect(rows).to.deep.include({ name: 'External ID', value: EXTERNAL_ID });
+    });
+
+    it('shows N/A when there is no external ID', async () => {
+      // A request created before API version 69.0 names its development org instead.
+      const rows = await reportRows({
+        Id: requestId,
+        InstallStatus: BundleSObjects.PkgBundleVersionInstallReqStatus.success,
+        PackageBundleVersionId: '1Q80x0000000000001',
+        DevelopmentOrganization: '00D0x0000000000001',
+        ValidationError: '',
+        CreatedDate: '2025-01-01T00:00:00.000+0000',
+        CreatedById: '0050x0000000000001',
+        Error: [],
+      });
+
+      expect(rows).to.deep.include({ name: 'External ID', value: 'N/A' });
+      expect(rows).to.deep.include({ name: 'Development Organization', value: '00D0x0000000000001' });
+    });
   });
 });
