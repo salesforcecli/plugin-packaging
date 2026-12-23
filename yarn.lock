@@ -1360,21 +1360,21 @@
   dependencies:
     "@salesforce/ts-types" "^3.0.0"
 
-"@salesforce/kit@^4.0.9":
+"@salesforce/kit@^4.0.12", "@salesforce/kit@^4.0.9":
   version "4.0.12"
   resolved "https://registry.npmjs.org/@salesforce/kit/-/kit-4.0.12.tgz#76504929b3d92e7c583990a0e8d597155c833160"
   integrity sha512-ffGwY7wznLNh0L6y4e4OE1ed2n2sA9lRKqGsdUlY6fo05XIMlXXl0IT6XH5fwP9SIRhV3j9zTF4mdyABZ/Pv9A==
   dependencies:
     "@salesforce/ts-types" "^3.2.4"
 
-"@salesforce/packaging@^5.1.0":
-  version "5.1.0"
-  resolved "https://registry.npmjs.org/@salesforce/packaging/-/packaging-5.1.0.tgz#b1159632445891ddc927c3f60def4a19574ce44c"
-  integrity sha512-eYYTezsYk98mngw6yoWWF8ITNdOBLDWWEZM6FAt7XYuyi+dtvO5iO5K/WWCzrPzR0eEbW7x0RSKbJiF4P30Ndg==
+"@salesforce/packaging@5.1.4-dev.0":
+  version "5.1.4-dev.0"
+  resolved "https://registry.yarnpkg.com/@salesforce/packaging/-/packaging-5.1.4-dev.0.tgz#b8d9d048190ab00c514e3a1f1851cd33f6b173f5"
+  integrity sha512-miL2wv3HGdYhRa9/GmXsOqE9AJ4avgqf4cnaE/cQovpcPaC0Rpd/jgm9sjXYLBf0MuHmzrsp/x2cI4g2iUiw8w==
   dependencies:
     "@jsforce/jsforce-node" "^3.13.1"
     "@salesforce/core" "^9.1.10"
-    "@salesforce/kit" "^4.0.0"
+    "@salesforce/kit" "^4.0.12"
     "@salesforce/schemas" "^1.10.3"
     "@salesforce/source-deploy-retrieve" "^13.3.1"
     "@salesforce/ts-types" "^3.2.4"

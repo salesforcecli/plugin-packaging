@@ -10,23 +10,19 @@ During developer preview, package bundles can be installed only in scratch orgs.
 
 - Install a package bundle version in a scratch org and wait 10 minutes for the installation to complete:
 
-  <%= config.bin %> <%= command.id %> --bundle MyPkgBundle1@0.1 --target-org my-scratch-org --dev-hub-org devhub@example.com --wait 10
+  <%= config.bin %> <%= command.id %> --external-id 1b4e28ba-2fa1-11d2-883f-0016d3cca427 --target-org my-scratch-org --wait 10
 
-# flags.bundle.summary
+# flags.external-id.summary
 
-Package bundle version to install. The valid format is BundleName@VersionNumber, such as "MyPkgBundle@0.1".
+External ID of the package bundle version to install.
+
+# flags.external-id.description
+
+The external ID is a UUID, such as "1b4e28ba-2fa1-11d2-883f-0016d3cca427".
 
 # flags.target-org.summary
 
 Username or alias of the org in which to install the package bundle version. Not required if the `target-org` configuration variable is already set.
-
-# flags.dev-hub-org.summary
-
-Username, alias, or ID of the Dev Hub org where the bundle was created.
-
-# flags.dev-hub-org.description
-
-Enter the username, alias, or ID of the Dev Hub org, such as "admin@example.com", "myDevHub", or "00Dxx0000000000".
 
 # flags.wait.summary
 
