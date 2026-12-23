@@ -22,7 +22,7 @@ import {
   SfCommand,
 } from '@salesforce/sf-plugins-core';
 import { BundleSObjects, BundleInstallOptions, PackageBundleInstall } from '@salesforce/packaging';
-import { Messages, Lifecycle, Org } from '@salesforce/core';
+import { Messages, Lifecycle } from '@salesforce/core';
 import { camelCaseToTitleCase, Duration } from '@salesforce/kit';
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
@@ -35,22 +35,16 @@ export class PackageBundlesInstall extends SfCommand<BundleSObjects.PkgBundleVer
   public static readonly summary = messages.getMessage('summary');
   public static readonly description = messages.getMessage('description');
   public static readonly examples = messages.getMessages('examples');
-  public static readonly requiresProject = true;
   public static readonly flags = {
     loglevel,
-    bundle: Flags.string({
-      char: 'b',
-      summary: messages.getMessage('flags.bundle.summary'),
+    'external-id': Flags.string({
+      char: 'e',
+      summary: messages.getMessage('flags.external-id.summary'),
+      description: messages.getMessage('flags.external-id.description'),
       required: true,
     }),
     'target-org': requiredOrgFlagWithDeprecations,
     'api-version': orgApiVersionFlagWithDeprecations,
-    'dev-hub-org': Flags.string({
-      char: 'd',
-      summary: messages.getMessage('flags.dev-hub-org.summary'),
-      description: messages.getMessage('flags.dev-hub-org.description'),
-      required: true,
-    }),
     wait: Flags.integer({
       char: 'w',
       summary: messages.getMessage('flags.wait.summary'),
@@ -68,22 +62,9 @@ export class PackageBundlesInstall extends SfCommand<BundleSObjects.PkgBundleVer
     const targetOrg = flags['target-org'];
     const connection = targetOrg.getConnection(flags['api-version']);
 
-    const devHubInput = flags['dev-hub-org'];
-    let devHubOrgId: string;
-    // If the input already looks like a 15/18-char org ID starting with 00D, use it directly.
-    // Otherwise resolve the alias or username through the auth store.
-    if (/^00D[a-zA-Z0-9]{12}([a-zA-Z0-9]{3})?$/.test(devHubInput)) {
-      devHubOrgId = devHubInput;
-    } else {
-      const devHubOrg = await Org.create({ aliasOrUsername: devHubInput });
-      devHubOrgId = devHubOrg.getOrgId();
-    }
-
     const options: BundleInstallOptions = {
       connection,
-      project: this.project!,
-      PackageBundleVersion: flags.bundle,
-      DevelopmentOrganization: devHubOrgId,
+      ExternalId: flags['external-id'],
     };
 
     // Set up lifecycle events for progress tracking
@@ -117,7 +98,7 @@ export class PackageBundlesInstall extends SfCommand<BundleSObjects.PkgBundleVer
 
     let result: BundleSObjects.PkgBundleVersionInstallReqResult;
     try {
-      result = await PackageBundleInstall.installBundle(connection, this.project!, {
+      result = await PackageBundleInstall.installBundle(connection, {
         ...options,
         ...(flags.wait && flags.wait > 0
           ? { polling: { timeout: Duration.minutes(flags.wait), frequency: Duration.seconds(5) } }
@@ -147,7 +128,7 @@ export class PackageBundlesInstall extends SfCommand<BundleSObjects.PkgBundleVer
         throw messages.createError('bundleInstallError', [errorText]);
       }
       case BundleSObjects.PkgBundleVersionInstallReqStatus.success: {
-        const bundleVersionId = result.PackageBundleVersionId || flags.bundle;
+        const bundleVersionId = result.PackageBundleVersionId || flags['external-id'];
         this.log(
           `Successfully installed bundle version ${bundleVersionId} to ${targetOrg.getUsername() ?? 'target org'}`
         );

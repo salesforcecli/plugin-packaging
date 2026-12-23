@@ -108,8 +108,8 @@
     "alias": [],
     "command": "package:bundle:install",
     "flagAliases": ["apiversion", "targetusername", "u"],
-    "flagChars": ["b", "d", "o", "w"],
-    "flags": ["api-version", "bundle", "dev-hub-org", "flags-dir", "json", "loglevel", "target-org", "verbose", "wait"],
+    "flagChars": ["e", "o", "w"],
+    "flags": ["api-version", "external-id", "flags-dir", "json", "loglevel", "target-org", "verbose", "wait"],
     "plugin": "@salesforce/plugin-packaging"
   },
   {

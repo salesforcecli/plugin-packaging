@@ -4,13 +4,22 @@
   "definitions": {
     "BundleSObjects.PkgBundleVersionInstallReqResult": {
       "type": "object",
-      "additionalProperties": false,
       "properties": {
         "Id": {
           "type": "string"
         },
         "InstallStatus": {
           "$ref": "#/definitions/BundleSObjects.PkgBundleVersionInstallReqStatus"
+        },
+        "PackageBundleVersionId": {
+          "type": "string"
+        },
+        "DevelopmentOrganization": {
+          "type": "string"
+        },
+        "ExternalId": {
+          "type": "string",
+          "description": "Present only when the server returned one (API 69.0 and later)."
         },
         "ValidationError": {
           "type": "string"
@@ -26,32 +35,22 @@
           "items": {
             "type": "string"
           }
-        },
-        "PackageBundleVersionId": {
-          "type": "string"
-        },
-        "DevelopmentOrganization": {
-          "type": "string"
         }
       },
       "required": [
-        "CreatedById",
-        "CreatedDate",
-        "DevelopmentOrganization",
         "Id",
         "InstallStatus",
         "PackageBundleVersionId",
-        "ValidationError"
-      ]
+        "DevelopmentOrganization",
+        "ValidationError",
+        "CreatedDate",
+        "CreatedById"
+      ],
+      "additionalProperties": false
     },
     "BundleSObjects.PkgBundleVersionInstallReqStatus": {
       "type": "string",
-      "enum": [
-        "Queued",
-        "InProgress",
-        "Success",
-        "Error"
-      ]
+      "enum": ["Queued", "InProgress", "Success", "Error"]
     }
   }
 }

@@ -21,10 +21,11 @@ import sinon from 'sinon';
 import { SfCommand } from '@salesforce/sf-plugins-core';
 import { PackageBundlesInstall } from '../../../src/commands/package/bundle/install.js';
 
+const EXTERNAL_ID = '1b4e28ba-2fa1-11d2-883f-0016d3cca427';
+
 describe('package:bundle:install - tests', () => {
   const $$ = new TestContext();
   const testOrg = new MockTestOrgData();
-  const devHubOrg = new MockTestOrgData();
   let installStub = $$.SANDBOX.stub(PackageBundleInstall, 'installBundle');
   const config = new Config({ root: import.meta.url });
 
@@ -39,7 +40,7 @@ describe('package:bundle:install - tests', () => {
   };
 
   before(async () => {
-    await $$.stubAuths(testOrg, devHubOrg);
+    await $$.stubAuths(testOrg);
     await config.load();
   });
 
@@ -58,7 +59,8 @@ describe('package:bundle:install - tests', () => {
         Id: '08c3i000000fylgAAA',
         InstallStatus: BundleSObjects.PkgBundleVersionInstallReqStatus.success,
         PackageBundleVersionId: '1Q83i000000fxw1AAA',
-        DevelopmentOrganization: devHubOrg.orgId,
+        DevelopmentOrganization: '',
+        ExternalId: EXTERNAL_ID,
         ValidationError: '',
         CreatedDate: '2022-11-03 09:46',
         CreatedById: '0053i000001ZIyGAAW',
@@ -66,10 +68,7 @@ describe('package:bundle:install - tests', () => {
       };
       installStub.resolves(pkgBundleInstallSuccessResult);
 
-      const cmd = new PackageBundlesInstall(
-        ['-b', 'TestBundle@1.0', '--target-org', testOrg.username, '--dev-hub-org', devHubOrg.username],
-        config
-      );
+      const cmd = new PackageBundlesInstall(['--external-id', EXTERNAL_ID, '--target-org', testOrg.username], config);
       stubSpinner(cmd);
       const res = await cmd.run();
       expect(res).to.deep.equal(pkgBundleInstallSuccessResult);
@@ -84,7 +83,8 @@ describe('package:bundle:install - tests', () => {
         Id: '08c3i000000fylgAAA',
         InstallStatus: BundleSObjects.PkgBundleVersionInstallReqStatus.success,
         PackageBundleVersionId: '1Q83i000000fxw1AAA',
-        DevelopmentOrganization: devHubOrg.orgId,
+        DevelopmentOrganization: '',
+        ExternalId: EXTERNAL_ID,
         ValidationError: '',
         CreatedDate: '2022-11-03 09:46',
         CreatedById: '0053i000001ZIyGAAW',
@@ -93,7 +93,7 @@ describe('package:bundle:install - tests', () => {
       installStub.resolves(pkgBundleInstallSuccessResult);
 
       const cmd = new PackageBundlesInstall(
-        ['-b', 'TestBundle@1.0', '--target-org', testOrg.username, '--dev-hub-org', devHubOrg.username, '-w', '10'],
+        ['--external-id', EXTERNAL_ID, '--target-org', testOrg.username, '-w', '10'],
         config
       );
       stubSpinner(cmd);
@@ -111,7 +111,8 @@ describe('package:bundle:install - tests', () => {
         Id: '08c3i000000fylgAAA',
         InstallStatus: BundleSObjects.PkgBundleVersionInstallReqStatus.success,
         PackageBundleVersionId: '1Q83i000000fxw1AAA',
-        DevelopmentOrganization: devHubOrg.orgId,
+        DevelopmentOrganization: '',
+        ExternalId: EXTERNAL_ID,
         ValidationError: '',
         CreatedDate: '2022-11-03 09:46',
         CreatedById: '0053i000001ZIyGAAW',
@@ -120,7 +121,7 @@ describe('package:bundle:install - tests', () => {
       installStub.resolves(pkgBundleInstallSuccessResult);
 
       const cmd = new PackageBundlesInstall(
-        ['-b', 'TestBundle@1.0', '--target-org', testOrg.username, '--dev-hub-org', devHubOrg.username, '--verbose'],
+        ['--external-id', EXTERNAL_ID, '--target-org', testOrg.username, '--verbose'],
         config
       );
       stubSpinner(cmd);
@@ -137,7 +138,8 @@ describe('package:bundle:install - tests', () => {
         Id: '08c3i000000fylgBBB',
         InstallStatus: BundleSObjects.PkgBundleVersionInstallReqStatus.queued,
         PackageBundleVersionId: '1Q83i000000fxw1AAA',
-        DevelopmentOrganization: devHubOrg.orgId,
+        DevelopmentOrganization: '',
+        ExternalId: EXTERNAL_ID,
         ValidationError: '',
         CreatedDate: '2022-11-03 10:00',
         CreatedById: '0053i000001ZIyGAAW',
@@ -145,10 +147,7 @@ describe('package:bundle:install - tests', () => {
       };
       installStub.resolves(pkgBundleInstallQueuedResult);
 
-      const cmd = new PackageBundlesInstall(
-        ['-b', 'TestBundle@1.0', '--target-org', testOrg.username, '--dev-hub-org', devHubOrg.username],
-        config
-      );
+      const cmd = new PackageBundlesInstall(['--external-id', EXTERNAL_ID, '--target-org', testOrg.username], config);
       stubSpinner(cmd);
       const res = await cmd.run();
       expect(res).to.deep.equal(pkgBundleInstallQueuedResult);
@@ -168,7 +167,8 @@ describe('package:bundle:install - tests', () => {
         Id: '08c3i000000fylXXXX',
         InstallStatus: BundleSObjects.PkgBundleVersionInstallReqStatus.error,
         PackageBundleVersionId: '1Q83i000000fxw1AAA',
-        DevelopmentOrganization: devHubOrg.orgId,
+        DevelopmentOrganization: '',
+        ExternalId: EXTERNAL_ID,
         ValidationError: 'Installation failed due to validation errors',
         CreatedDate: '2022-11-03 09:21',
         CreatedById: '0053i000001ZIyXXXX',
@@ -180,10 +180,7 @@ describe('package:bundle:install - tests', () => {
       installStub.resolves(pkgBundleInstallErrorResult);
 
       try {
-        const cmd = new PackageBundlesInstall(
-          ['-b', 'TestBundle@1.0', '--target-org', testOrg.username, '--dev-hub-org', devHubOrg.username],
-          config
-        );
+        const cmd = new PackageBundlesInstall(['--external-id', EXTERNAL_ID, '--target-org', testOrg.username], config);
         stubSpinner(cmd);
         await cmd.run();
         assert.fail('the above should throw an error');
@@ -200,7 +197,8 @@ describe('package:bundle:install - tests', () => {
         Id: '08c3i000000fylXXXX',
         InstallStatus: BundleSObjects.PkgBundleVersionInstallReqStatus.error,
         PackageBundleVersionId: '1Q83i000000fxw1AAA',
-        DevelopmentOrganization: devHubOrg.orgId,
+        DevelopmentOrganization: '',
+        ExternalId: EXTERNAL_ID,
         ValidationError: '',
         CreatedDate: '2022-11-03 09:21',
         CreatedById: '0053i000001ZIyXXXX',
@@ -212,10 +210,7 @@ describe('package:bundle:install - tests', () => {
       installStub.resolves(errorResult);
 
       try {
-        const cmd = new PackageBundlesInstall(
-          ['-b', 'TestBundle@1.0', '--target-org', testOrg.username, '--dev-hub-org', devHubOrg.username],
-          config
-        );
+        const cmd = new PackageBundlesInstall(['--external-id', EXTERNAL_ID, '--target-org', testOrg.username], config);
         stubSpinner(cmd);
         await cmd.run();
         assert.fail('the above should throw an error');
@@ -226,6 +221,74 @@ describe('package:bundle:install - tests', () => {
             "' for more details."
         );
       }
+    });
+  });
+
+  describe('--external-id', () => {
+    const successResult: BundleSObjects.PkgBundleVersionInstallReqResult = {
+      Id: '1Z53i000000fylgAAA',
+      InstallStatus: BundleSObjects.PkgBundleVersionInstallReqStatus.success,
+      PackageBundleVersionId: '1Q83i000000fxw1AAA',
+      DevelopmentOrganization: '',
+      ExternalId: EXTERNAL_ID,
+      ValidationError: '',
+      CreatedDate: '2027-01-15 09:46',
+      CreatedById: '0053i000001ZIyGAAW',
+      Error: [],
+    };
+
+    it('passes the external ID to the library', async () => {
+      installStub = $$.SANDBOX.stub(PackageBundleInstall, 'installBundle');
+      installStub.resolves(successResult);
+
+      const cmd = new PackageBundlesInstall(['--external-id', EXTERNAL_ID, '--target-org', testOrg.username], config);
+      stubSpinner(cmd);
+      await cmd.run();
+
+      const args = installStub.firstCall.args;
+      expect(args).to.have.length(2);
+      expect(args[1].ExternalId).to.equal('1b4e28ba-2fa1-11d2-883f-0016d3cca427');
+    });
+
+    it('names the external ID when the result has no bundle version ID', async () => {
+      installStub = $$.SANDBOX.stub(PackageBundleInstall, 'installBundle');
+      installStub.resolves({ ...successResult, PackageBundleVersionId: '' });
+
+      const cmd = new PackageBundlesInstall(['--external-id', EXTERNAL_ID, '--target-org', testOrg.username], config);
+      stubSpinner(cmd);
+      await cmd.run();
+
+      expect(logStub.callCount).to.equal(1);
+      expect(logStub.args[0][0]).to.include(
+        'Successfully installed bundle version 1b4e28ba-2fa1-11d2-883f-0016d3cca427 to'
+      );
+    });
+
+    it('requires --external-id', async () => {
+      installStub = $$.SANDBOX.stub(PackageBundleInstall, 'installBundle');
+
+      try {
+        const cmd = new PackageBundlesInstall(['--target-org', testOrg.username], config);
+        stubSpinner(cmd);
+        await cmd.run();
+        assert.fail('the above should throw an error');
+      } catch (e) {
+        expect((e as Error).message).to.include('Missing required flag external-id');
+      }
+      expect(installStub.callCount).to.equal(0);
+    });
+
+    // The static run() goes through SfCommand.init(), which is where requiresProject is enforced;
+    // calling cmd.run() directly would skip it.
+    it('runs outside an sfdx project', async () => {
+      $$.inProject(false);
+      installStub = $$.SANDBOX.stub(PackageBundleInstall, 'installBundle');
+      installStub.resolves(successResult);
+
+      await PackageBundlesInstall.run(['--external-id', EXTERNAL_ID, '--target-org', testOrg.username], config);
+
+      expect(logStub.callCount).to.equal(1);
+      expect(logStub.args[0][0]).to.include('Successfully installed bundle version 1Q83i000000fxw1AAA');
     });
   });
 });
