@@ -1,3 +1,9 @@
+## [3.1.4](https://github.com/salesforcecli/plugin-packaging/compare/3.1.3...3.1.4) (2026-12-24)
+
+### Bug Fixes
+
+- **deps:** bump js-yaml from 3.15.0 to 3.15.3 ([c82de40](https://github.com/salesforcecli/plugin-packaging/commit/c82de4015f442be65ee0e56584eafa0da79f7a46))
+
 ## [3.1.3](https://github.com/salesforcecli/plugin-packaging/compare/3.1.2...3.1.3) (2026-12-24)
 
 ### Bug Fixes
