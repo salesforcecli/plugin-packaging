@@ -1,3 +1,9 @@
+## [3.1.3](https://github.com/salesforcecli/plugin-packaging/compare/3.1.2...3.1.3) (2026-12-24)
+
+### Bug Fixes
+
+- **deps:** bump brace-expansion from 1.1.16 to 1.1.22 ([4e43061](https://github.com/salesforcecli/plugin-packaging/commit/4e43061fdcbf554f3666953bd0a652e9b67a7a99))
+
 ## [3.1.2](https://github.com/salesforcecli/plugin-packaging/compare/3.1.1...3.1.2) (2026-12-24)
 
 ### Bug Fixes
