@@ -1,3 +1,9 @@
+## [3.1.5](https://github.com/salesforcecli/plugin-packaging/compare/3.1.4...3.1.5) (2026-12-25)
+
+### Bug Fixes
+
+- **deps:** bump ws from 8.21.1 to 8.23.4 ([c260aca](https://github.com/salesforcecli/plugin-packaging/commit/c260acad6c05a3590d376a4702143a75b31a0e83))
+
 ## [3.1.4](https://github.com/salesforcecli/plugin-packaging/compare/3.1.3...3.1.4) (2026-12-24)
 
 ### Bug Fixes
