@@ -145,7 +145,7 @@ describe('package:bundle:version:report - tests', () => {
     expect(reportStub.firstCall.args[1]).to.equal(bundleVersionId);
     expect(componentPackagesStub.calledOnce).to.be.true;
     expect(componentPackagesStub.firstCall.args[1]).to.equal(bundleVersionId);
-     
+
     expect(sfCommandStubs.table.calledTwice).to.be.true;
   });
 
@@ -244,7 +244,7 @@ describe('package:bundle:version:report - tests', () => {
     expect(reportStub.firstCall.args[1]).to.equal(bundleVersionId);
     expect(componentPackagesStub.calledOnce).to.be.true;
     expect(componentPackagesStub.firstCall.args[1]).to.equal(bundleVersionId);
-     
+
     expect(sfCommandStubs.table.calledTwice).to.be.true;
   });
 
@@ -350,7 +350,63 @@ describe('package:bundle:version:report - tests', () => {
     expect(reportStub.firstCall.args[1]).to.equal(bundleVersionId);
     expect(componentPackagesStub.calledOnce).to.be.true;
     expect(componentPackagesStub.firstCall.args[1]).to.equal(bundleVersionId);
-     
+
     expect(sfCommandStubs.table.calledOnce).to.be.true;
+  });
+
+  describe('external ID', () => {
+    const EXTERNAL_ID = '1b4e28ba-2fa1-11d2-883f-0016d3cca427';
+    const bundleVersion = (extra: Partial<BundleSObjects.BundleVersion>): BundleSObjects.BundleVersion => ({
+      Id: '1Q80x0000000000001',
+      IsReleased: true,
+      PackageBundle: {
+        Id: '1Q70x0000000000001',
+        BundleName: 'Test Bundle',
+        Description: undefined,
+        IsDeleted: false,
+        CreatedDate: '2027-01-15T00:00:00.000+0000',
+        CreatedById: '0050x0000000000001',
+        LastModifiedDate: '2027-01-15T00:00:00.000+0000',
+        LastModifiedById: '0050x0000000000001',
+        SystemModstamp: '2027-01-15T00:00:00.000+0000',
+      },
+      VersionName: '1.0',
+      MajorVersion: '1',
+      MinorVersion: '0',
+      CreatedDate: '2027-01-15T00:00:00.000+0000',
+      CreatedById: '0050x0000000000001',
+      LastModifiedDate: '2027-01-15T00:00:00.000+0000',
+      LastModifiedById: '0050x0000000000001',
+      Ancestor: null,
+      ...extra,
+    });
+
+    const reportRows = async (
+      version: BundleSObjects.BundleVersion
+    ): Promise<{ rows: Array<{ key: string; value: unknown }>; result: unknown }> => {
+      reportStub.resolves(version);
+      componentPackagesStub.resolves([]);
+      const result = await new PackageBundleVersionReportCommand(
+        ['-v', testOrg.username, '-b', version.Id],
+        config
+      ).run();
+      const { data } = sfCommandStubs.table.firstCall.args[0] as { data: Array<{ key: string; value: unknown }> };
+      return { rows: data, result };
+    };
+
+    it('shows the external ID after the version ID', async () => {
+      const { rows, result } = await reportRows(bundleVersion({ ExternalId: EXTERNAL_ID }));
+
+      const keys = rows.map((r) => r.key);
+      expect(rows[keys.indexOf('External ID')]).to.deep.equal({ key: 'External ID', value: EXTERNAL_ID });
+      expect(keys.indexOf('External ID')).to.equal(keys.indexOf('Version ID') + 1);
+      expect(result).to.have.property('ExternalId', EXTERNAL_ID);
+    });
+
+    it('shows N/A when there is no external ID', async () => {
+      const { rows } = await reportRows(bundleVersion({}));
+
+      expect(rows).to.deep.include({ key: 'External ID', value: 'N/A' });
+    });
   });
 });

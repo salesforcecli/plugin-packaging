@@ -6,7 +6,7 @@ Report on the status of a package bundle installation request.
 
 The command returns information such as the current status of the request and details about the package bundle version being installed.
 
-# examples 
+# examples
 
 - Report on a package bundle installation request:
 
@@ -28,15 +28,19 @@ Status
 
 Package Bundle Version ID
 
+# external-id
+
+External ID
+
 # development-organization
 
 Development Organization
 
 # validation-error
 
-Validation Error 
+Validation Error
 
-# created-date 
+# created-date
 
 Created Date
 

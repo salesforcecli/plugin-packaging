@@ -80,6 +80,10 @@ export class PackageBundleVersionReportCommand extends SfCommand<BundleVersionRe
         value: record.Id,
       },
       {
+        key: 'External ID',
+        value: record.ExternalId ?? 'N/A',
+      },
+      {
         key: 'Version Name',
         value: record.VersionName,
       },
